@@ -21,7 +21,8 @@ hiv-wastewater-study/
 ├── process_reads_pipeline/     # Classify wastewater reads as circulating or non-circulating HIV
 ├── build_phylogeny_pipeline/   # Reference-based HIV tree + read count iTOL annotations
 ├── dot_plot_pipeline/          # Weekly detection plots across anonymized cities/sites
-└── coverage_maps/              # Coverage map plots with genome features and read stacks
+├── coverage_maps/              # Coverage map plots with genome features and read stacks
+└── prevalence_correlation/     # Community HIV prevalence vs. wastewater read correlation
 ```
 **1. Simulated Reads**
 ------------------
@@ -76,10 +77,26 @@ Visualizations of genome coverage, feature annotations, and read stacks.
 Outputs:
 - .png or .svg coverage maps for specific genomic intervals
 
+**6. Prevalence Correlation**
+-----------------------------
+**Folder**: *prevalence_correlation/*
+
+Relates community-level HIV prevalence to wastewater HIV read counts at the level of individual sewershed catchments. Supports the statistical analyses shown in Figure 8 and Supplemental Figure 5.
+
+- `weighted_hiv_prevalence.py`: Population-weighted HIV prevalence per catchment by spatial intersection of sewershed polygons with Census ZCTA boundaries carrying AIDSVu ZIP-level prevalence.
+- `correlation.py`: Pearson correlation plot between standardized community HIV prevalence and mean wastewater HIV reads per sample.
+- `cook_distance.py`: Cook's distance and influence diagnostics for the correlation regression.
+
+Outputs:
+- catchment_weighted_hiv_prevalence_2023.csv
+- correlation_plot.png / .svg
+- influence_results.csv
+
 Dependencies (Project-Wide)
 ---------------------------
 - Python 3.6+
-- pysam, numpy, pandas, matplotlib, biopython, seaborn, openpyxl
+- pysam, numpy, pandas, matplotlib, biopython, seaborn, openpyxl, scipy, statsmodels
+- Geospatial: geopandas, shapely, pyproj, fiona
 - External: samtools, mafft, fasttree or iqtree
 
 Each subfolder contains its own detailed README.md for installation and usage.
@@ -88,7 +105,7 @@ Citation
 --------
 If using this codebase, please cite:
 
-Clark, J.R., et al. *Statewide, Multi-Year Wastewater Sequencing Reveals Dual Origins of HIV-1 Signal*. (Manuscript in review, Nature Communications)
+Clark, J.R., et al. *Statewide Multi-Year Wastewater Sequencing Reveals Dual Origins of HIV-1 Signal*. (Manuscript in review, Nature Communications)
 
 Contact
 -------
